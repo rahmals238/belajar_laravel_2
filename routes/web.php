@@ -66,3 +66,12 @@ Route::fallback(function () {
 Route::get('/login', function () {
     return 'Halaman Login';
 })->name('login');
+
+  Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/dashboard', [AdminController::class, 'index'])
+            ->name('dashboard');
+        Route::get('/users', fn () => 'Admin Users')
+            ->name('users');
+    });
