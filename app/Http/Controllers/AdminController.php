@@ -128,14 +128,58 @@ class AdminController extends Controller
                                     ->count(),
         ];
 
+        // ── Analisis Sentimen Review ──────────────────────────────────────────
+        $positive = DB::table('reviews')
+            ->whereIn('rating', [4, 5])
+            ->count();
+
+        $neutral = DB::table('reviews')
+            ->where('rating', 3)
+            ->count();
+
+        $negative = DB::table('reviews')
+            ->whereIn('rating', [1, 2])
+            ->count();
+
+
+        // ── Statistik Kupon ───────────────────────────────────────────────────
+        $activeCoupons = DB::table('coupons')
+            ->where('expires_at', '>', now())
+            ->count();
+
+        $expiredCoupons = DB::table('coupons')
+            ->where('expires_at', '<=', now())
+            ->count();
+
+        $couponUsage = DB::table('coupons')
+            ->sum('used_count');
         // ── Data untuk dropdown filter ────────────────────────────────────────
         $categories = DB::table('categories')->orderBy('name')->get(['id', 'name']);
         $statuses   = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
 
         return view('admin.dashboard', compact(
-            'topProducts', 'revenueByCategory', 'productRatings', 'activeUsers',
-            'summary', 'categories', 'statuses',
-            'period', 'startDate', 'endDate', 'categoryFilter', 'statusFilter',
+            'topProducts',
+            'revenueByCategory',
+            'productRatings',
+            'activeUsers',
+
+            'summary',
+            'categories',
+            'statuses',
+
+            'period',
+            'startDate',
+            'endDate',
+            'categoryFilter',
+            'statusFilter',
+
+            // Challenge 3
+            'positive',
+            'neutral',
+            'negative',
+            'activeCoupons',
+            'expiredCoupons',
+            'couponUsage'
         ));
     }
 }

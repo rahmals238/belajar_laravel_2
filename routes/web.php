@@ -8,6 +8,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CategoryProductController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReportController;
 
 // 1. BASIC ROUTES
 // Route::get('/basic', fn () => 'GET request');
@@ -75,3 +76,6 @@ Route::get('/login', function () {
         Route::get('/users', fn () => 'Admin Users')
             ->name('users');
     });
+
+Route::get('/reports', [ReportController::class, 'index'])
+    ->name('reports.index');

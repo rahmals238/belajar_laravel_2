@@ -421,7 +421,39 @@
         @endforeach
 
     </div>
+<div class="row g-4 mb-4">
 
+    <div class="col-lg-6">
+
+        <div class="section-card">
+
+            <div class="section-title">
+                <i class="bi bi-pie-chart-fill text-primary"></i>
+                Analisis Sentimen Rating
+            </div>
+
+            <canvas id="sentimentChart" height="180"></canvas>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="section-card">
+
+            <div class="section-title">
+                <i class="bi bi-bar-chart-fill text-success"></i>
+                Statistik Kupon
+            </div>
+
+            <canvas id="couponChart" height="180"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
 
     {{-- ── ROW 1: Top Produk + Revenue Kategori ───────────────────────── --}}
 
@@ -857,5 +889,60 @@
 
 @endpush
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+new Chart(document.getElementById('sentimentChart'),{
+
+    type:'pie',
+
+    data:{
+
+        labels:['Positif','Netral','Negatif'],
+
+        datasets:[{
+
+            data:[
+                {{ $positive }},
+                {{ $neutral }},
+                {{ $negative }}
+            ]
+
+        }]
+
+    }
+
+});
+
+new Chart(document.getElementById('couponChart'),{
+
+    type:'bar',
+
+    data:{
+
+        labels:[
+            'Aktif',
+            'Kadaluarsa',
+            'Digunakan'
+        ],
+
+        datasets:[{
+
+            label:'Jumlah',
+
+            data:[
+                {{ $activeCoupons }},
+                {{ $expiredCoupons }},
+                {{ $couponUsage }}
+            ]
+
+        }]
+
+    }
+
+});
+
+</script>
 
 @endsection
